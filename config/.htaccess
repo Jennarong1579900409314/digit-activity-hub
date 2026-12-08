@@ -1,0 +1,4 @@
+# Prevent direct web access to all files in this directory
+<FilesMatch ".*\.*$">
+    Require all denied
+</FilesMatch>

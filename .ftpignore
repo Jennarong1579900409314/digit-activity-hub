@@ -1,0 +1,37 @@
+# Ignore logs and temporary files
+*.log
+*.bak
+*.backup.php
+*.tmp
+*.temp
+*.cache
+*.swp
+*.swo
+*~
+email_log.txt
+debug*.log
+debug_import.txt
+config/login_attempts.json
+config/login_attempts.php
+config/api_rate_limits.php
+config/banned_ips.php
+config/security_attack_logs.php
+cache/*
+!cache/.htaccess
+
+# Ignore release archives in web root
+*.zip
+*.tar.gz
+*.rar
+
+# Ignore system & repo files
+docs/
+database/
+db_backups/
+.git/
+.agents/
+.codex/
+node_modules/
+vendor/mpdf/mpdf/tmp/
+nginx.conf.example
+.env.example

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 400 410" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="392" rx="135" ry="12" fill="rgba(15, 23, 42, 0.15)"/>
+    <ellipse cx="200" cy="392" rx="75" ry="6" fill="rgba(15, 23, 42, 0.22)"/>
+    <path d="M78 82 L20 152 Q15 160 26 166 L68 186 Q76 190 84 178 L104 140 Z" fill="#1e293b"/>
+    <path d="M322 82 L380 152 Q385 160 374 166 L332 186 Q324 190 316 178 L296 140 Z" fill="#1e293b"/>
+    <path d="M22 154 L66 176 L62 188 L18 166 Z" fill="#ea580c"/>
+    <line x1="20" y1="160" x2="64" y2="182" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M378 154 L334 176 L338 188 L382 166 Z" fill="#ea580c"/>
+    <line x1="380" y1="160" x2="336" y2="182" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M125 58 Q160 68 200 68 Q240 68 275 58 L325 84 L300 368 Q200 376 100 368 L75 84 Z" fill="#1e293b"/>
+    <path d="M125 58 L75 84 L100 368 Q150 372 200 372 L200 68 Q160 68 125 58 Z" fill="rgba(255,255,255,0.03)"/>
+    <path d="M104 358 Q200 366 296 358" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4,3" fill="none"/>
+    <rect x="185" y="66" width="30" height="105" rx="3" fill="#0f172a"/>
+    <rect x="185" y="66" width="30" height="105" rx="3" stroke="rgba(255,255,255,0.18)" stroke-width="1" fill="none"/>
+    <circle cx="200" cy="100" r="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="200" cy="100" r="1.5" fill="#ea580c"/>
+    <circle cx="200" cy="140" r="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="200" cy="140" r="1.5" fill="#ea580c"/>
+    <path d="M200 68 Q160 66 128 58 Q140 102 186 112 Q196 90 200 68 Z" fill="#ea580c" stroke="#ffedd5" stroke-width="1"/>
+    <path d="M128 58 Q140 102 186 112" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+    <path d="M200 68 Q240 66 272 58 Q260 102 214 112 Q204 90 200 68 Z" fill="#f97316" stroke="#ffedd5" stroke-width="1"/>
+    <path d="M272 58 Q260 102 214 112" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+    <g transform="translate(132, 138) scale(0.95)">
+        <path d="M-15 -18 L15 -18 L15 4 Q15 18 0 24 Q-15 18 -15 4 Z" fill="#ea580c" stroke="#fef08a" stroke-width="1.8"/>
+        <rect x="-7" y="-12" width="14" height="14" rx="2" fill="#ffffff"/>
+        <text x="0" y="-1" font-family="system-ui, sans-serif" font-weight="900" font-size="10" fill="#1e293b" text-anchor="middle">D</text>
+        <text x="0" y="15" font-family="system-ui, sans-serif" font-weight="800" font-size="6.5" fill="#ffffff" text-anchor="middle">DiGiT</text>
+    </g>
+</svg>

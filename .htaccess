@@ -1,0 +1,31 @@
+RewriteEngine On
+Options -Indexes
+
+# Block direct HTTP access to internal state/config/backup/controller directories & .env files
+RewriteRule ^(cache|config|backups|controllers|models|views|includes|api/controllers|admin/controllers|admin/views|\.git)(/|$) - [F,L]
+RewriteRule ^\.env(\..*)?$ - [F,L]
+
+# Resolve extensionless paths to existing .php files (e.g. /admin/dashboard -> admin/dashboard.php)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Front Controller: Route extensionless URLs if requested
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# --- Security: Block access to sensitive files ---
+<FilesMatch "(?i)(^\.(?!well-known)|^(composer\.(json|lock)|package(-lock)?\.json|nginx\.conf(\.example)?)$|\.(env|log|sql|bak|old|dist|ini|sh|bat|ps1)$)">
+    Require all denied
+</FilesMatch>
+
+# --- Security: Baseline HTTP Response Headers ---
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(self), camera=(self), microphone=()"
+</IfModule>

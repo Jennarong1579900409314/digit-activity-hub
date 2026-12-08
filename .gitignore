@@ -1,0 +1,36 @@
+# Secrets & Environment (NEVER commit real credentials!)
+.env
+.env.*
+!.env.example
+
+# Student / User Uploads & PII (keep only .htaccess guard)
+uploads/*
+!uploads/.htaccess
+
+# Dependencies & Build Artifacts
+vendor/
+node_modules/
+
+# Runtime Cache & Security Logs
+cache/*
+!cache/.htaccess
+config/login_attempts.json
+config/login_attempts.php
+config/api_rate_limits.php
+config/banned_ips.php
+config/security_attack_logs.php
+
+# Backups, Archives, Logs & OS Junk
+*.sql
+*.zip
+*.tar.gz
+*.rar
+*.log
+*.bak
+*.backup.php
+*.tmp
+*.swp
+debug_import.txt
+db_backups/
+Thumbs.db
+.DS_Store

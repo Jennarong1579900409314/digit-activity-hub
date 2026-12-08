@@ -1,0 +1,96 @@
+# ==============================================================================
+# Nginx / OpenResty Configuration for DIGIT.CRRU (Extensionless Clean URLs)
+# Target: https://act.digit.crru.ac.th
+# ==============================================================================
+# Paste these directives inside your `server { ... }` block (or into the
+# URL Rewrite / custom Nginx config section of your hosting control panel).
+# Note: Ensure your existing `location ~ \.php$` (FastCGI / PHP-FPM) block
+# remains present in the same `server { ... }` block.
+# ==============================================================================
+
+# Restore Real Client IP in Nginx access.log & error.log behind CRRU Reverse Proxy (10.1.161.30)
+set_real_ip_from 10.1.161.30;
+set_real_ip_from 127.0.0.1;
+real_ip_header X-Real-IP;
+real_ip_recursive on;
+
+# Keep relative redirects so HTTPS behind reverse proxy / TLS termination stays https://
+absolute_redirect off;
+
+# Hide Nginx version from Server response header
+server_tokens off;
+
+# Silence missing favicon error logs
+location = /favicon.ico {
+    log_not_found off;
+    access_log off;
+}
+
+# Baseline HTTP Security Headers (also applies to static JS/CSS/images served by Nginx)
+# Note: Content-Security-Policy is emitted per-route by config/security.php on PHP pages to avoid duplicate CSP headers.
+add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(self), camera=(self), microphone=()" always;
+
+# 1. Security: block direct HTTP access to internal/sensitive files & directories
+location ~* ^/(cache|config|backups|controllers|models|views|includes|api/controllers|admin/controllers|admin/views|\.git)(/|$) {
+    return 403;
+}
+
+# Security: NEVER execute PHP or active scripts/HTML/SVG inside /uploads/ (Nginx does not read .htaccess!)
+location ~* ^/uploads/.*\.(php|phtml|php3|php4|php5|php7|php8|phps|phar|inc|shtml|asp|aspx|cgi|pl|py|sh|bat|cmd|bash|exe|jsp|svg|html|htm)$ {
+    return 403;
+}
+
+location ~* /\.(?!well-known) {
+    return 403;
+}
+
+location ~* ^/(composer\.(json|lock)|package(-lock)?\.json|nginx\.conf(\.example)?)$ {
+    return 403;
+}
+
+location ~* \.(env|log|sql|bak|old|dist|ini|sh|bat|ps1)$ {
+    return 403;
+}
+
+# 2. Redirect GET/HEAD requests for *.php pages -> extensionless URLs (301)
+#    Excludes API endpoints, captcha, export/download/delete actions, POSTs, and ?url=
+set $strip_php "1";
+if ($request_uri ~* "^/(api/|admin/(api/|api_requirements\.php|captcha\.php|reports/api_)|admin/.*/(export[^/]*|download[^/]*|delete[^/]*)\.php)") {
+    set $strip_php "0";
+}
+if ($arg_url != "") {
+    set $strip_php "0";
+}
+if ($request_uri !~* "^/[^?]+\.php(\?.*)?$") {
+    set $strip_php "0";
+}
+if ($request_method !~ ^(GET|HEAD)$) {
+    set $strip_php "0";
+}
+if ($strip_php = "1") {
+    rewrite ^/index\.php$ / permanent;
+    rewrite ^/(.+)/index\.php$ /$1/ permanent;
+    rewrite ^/(.+)\.php$ /$1 permanent;
+}
+
+# 3. Serve static files/directories directly; otherwise resolve extensionless PHP or Front Controller
+location / {
+    try_files $uri $uri/ @extensionless;
+}
+
+location @extensionless {
+    # Normalize trailing slash on non-directory URLs (e.g. /eligibility/ -> /eligibility)
+    if ($request_method ~ ^(GET|HEAD)$) {
+        rewrite ^/(.+)/$ /$1 permanent;
+    }
+    # Direct match to existing .php file (handles /eligibility, /admin/dashboard, /admin/reports/print_report, etc.)
+    if (-f $request_filename.php) {
+        rewrite ^(.*)$ $1.php last;
+    }
+    # Fallback to Front Controller (handles /shirt-order, /student-hub, /card, /portfolio-login, etc.)
+    rewrite ^ /index.php last;
+}
